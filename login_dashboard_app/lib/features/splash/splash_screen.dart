@@ -21,14 +21,19 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Text(
-          'My App',
-          style: TextStyle(
-            fontSize: 48.0,
-            fontWeight: FontWeight.bold,
+      body: Stack(
+        fit: StackFit.expand,
+        children: <Widget>[
+          Image.asset(
+            'images/splash_img.jpg',
+            fit: BoxFit.cover,
           ),
-        ),
+          Center(
+            child: CircularProgressIndicator(
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+            ),
+          ),
+        ],
       ),
     );
   }
