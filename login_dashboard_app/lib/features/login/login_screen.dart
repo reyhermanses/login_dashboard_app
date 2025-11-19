@@ -116,7 +116,7 @@ class _LoginFormState extends State<LoginForm> {
                             SizedBox(
                               width: double.infinity,
                               child: ElevatedButton(
-                                onPressed: () {
+                                onPressed: state is LoginLoading ? null : () {
                                   if (_formKey.currentState!.validate()) {
                                     loginBloc.add(LoginButtonPressed(
                                       username: _usernameController.text,
@@ -129,10 +129,11 @@ class _LoginFormState extends State<LoginForm> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8.0),
                                   ),
+                                  backgroundColor: state is LoginLoading ? Colors.grey : null,
                                 ),
                                 child: state is LoginLoading
                                     ? CircularProgressIndicator(
-                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                                        valueColor: AlwaysStoppedAnimation<Color>(Colors.deepPurple),
                                       )
                                     : Text('Login'),
                               ),
